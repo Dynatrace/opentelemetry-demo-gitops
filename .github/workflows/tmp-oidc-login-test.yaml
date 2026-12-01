@@ -1,0 +1,20 @@
+name: TMP OIDC login test (DREL-8521)
+
+on: pull_request
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  oidc-login:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Get caller identity
+        run: aws sts get-caller-identity
